@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KOL Weekly Pulse #016｜Cofit 網紅中心週報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cofit-dark: #004f51;
+  --cofit-green: #168e6b;
+  --cofit-orange: #ffb46e;
+  --cofit-yellow: #ffea85;
+  --cofit-cyan: #00c2e0;
+  --cofit-coral: #ff6b81;
+  --cofit-bg: #f8f8f8;
+
+  --ink: #1a2a2b;
+  --ink-soft: #3d5152;
+  --ink-mute: #6a7a7b;
+  --surface: #ffffff;
+  --line: #d5dede;
+  --cofit-dark-soft: #e6efef;
+  --cofit-orange-soft: #fff3e6;
+  --cofit-yellow-soft: #fff9dd;
+  --cofit-cyan-soft: #e0f7fb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--cofit-bg);
+  color: var(--ink);
+  font-family: 'PingFang TC', '蘋方-繁', 'Noto Sans TC', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+/* ---------- Header ---------- */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--cofit-dark);
+  margin-bottom: 28px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cofit-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+.brand-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--cofit-dark);
+  opacity: 0.3;
+}
+.issue-title {
+  font-size: 14px;
+  color: var(--cofit-dark);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.issue-title .zh { display: block; font-weight: 600; }
+.issue-title .en { font-size: 11px; color: var(--ink-mute); font-weight: 400; letter-spacing: 0.05em; }
+.meta {
+  text-align: right;
+  font-size: 12px;
+  color: var(--ink-mute);
+}
+.meta .issue-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--cofit-dark);
+  letter-spacing: 0.02em;
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.meta .issue-serial {
+  font-size: 11px;
+  color: var(--cofit-green);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 7px 14px;
+  font-size: 13px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tab:hover { background: var(--cofit-dark-soft); }
+.tab.active {
+  background: var(--cofit-dark);
+  color: white;
+  border-color: var(--cofit-dark);
+  font-weight: 500;
+}
+.tab-note {
+  font-size: 12px;
+  color: var(--ink-mute);
+  align-self: center;
+  font-style: italic;
+}
+
+/* ---------- Lede ---------- */
+.lede {
+  background: var(--cofit-dark);
+  color: white;
+  padding: 26px 30px;
+  margin-bottom: 36px;
+  border-radius: 4px;
+}
+.lede-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--cofit-orange);
+  margin-bottom: 14px;
+  display: block;
+  font-weight: 500;
+}
+.lede-hero {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  color: white;
+}
+.lede-hero em {
+  font-style: normal;
+  color: var(--cofit-yellow);
+}
+.lede-list {
+  list-style: none;
+  counter-reset: lede;
+}
+.lede-list li {
+  counter-increment: lede;
+  padding: 13px 0 13px 42px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+.lede-list li::before {
+  content: counter(lede, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 13px;
+  font-size: 13px;
+  color: var(--cofit-orange);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.lede-list strong {
+  color: var(--cofit-yellow);
+  font-weight: 500;
+}
+
+/* ---------- Section ---------- */
+section { margin-bottom: 52px; }
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.section-num {
+  font-size: 12px;
+  color: var(--cofit-green);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.section-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--cofit-dark);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Radar Cards ---------- */
+.radar-list { display: grid; gap: 14px; }
+.radar-card {
+  background: var(--surface);
+  padding: 20px 24px;
+  border-left: 4px solid var(--cofit-green);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 1px 0 #e5eded;
+}
+.radar-card:nth-child(2) { border-left-color: var(--cofit-orange); }
+.radar-card:nth-child(3) { border-left-color: var(--cofit-cyan); }
+.radar-card:nth-child(4) { border-left-color: var(--cofit-coral); }
+.radar-card:nth-child(5) { border-left-color: var(--cofit-dark); }
+.radar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.radar-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cofit-dark);
+  line-height: 1.4;
+}
+.radar-scale {
+  font-size: 12px;
+  color: var(--ink-mute);
+  background: var(--cofit-bg);
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.radar-why {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.radar-fit {
+  font-size: 13.5px;
+  padding: 10px 14px;
+  background: var(--cofit-yellow-soft);
+  color: var(--cofit-dark);
+  border-radius: 3px;
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+.radar-fit strong { font-weight: 600; }
+.radar-handle {
+  font-size: 12.5px;
+  color: var(--cofit-green);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+.radar-this-week {
+  background: var(--cofit-dark-soft);
+  padding: 10px 14px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--cofit-dark);
+  line-height: 1.6;
+  border-left: 3px solid var(--cofit-orange);
+}
+.radar-this-week-label {
+  font-size: 10.5px;
+  color: var(--cofit-orange);
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px;
+}
+.radar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--cofit-green);
+  text-decoration: none;
+  font-weight: 500;
+}
+.radar-link:hover { text-decoration: underline; }
+
+/* ---------- Heat Topics ---------- */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.topic-card {
+  padding: 20px 22px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+.topic-card:nth-child(1) { background: var(--cofit-dark-soft); }
+.topic-card:nth-child(2) { background: var(--cofit-orange-soft); }
+.topic-card:nth-child(3) { background: var(--cofit-yellow-soft); }
+.topic-num {
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.topic-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--cofit-dark);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.topic-body {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  flex: 1;
+}
+.topic-take {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(0, 79, 81, 0.18);
+  font-size: 13px;
+  color: var(--cofit-dark);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.topic-take-label {
+  font-size: 11px;
+  color: var(--cofit-green);
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+/* ---------- Weight Bars ---------- */
+.weight-bars {
+  background: var(--surface);
+  padding: 20px 24px;
+  margin: 16px 0;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.weight-title {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.weight-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 48px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.weight-row:last-child { margin-bottom: 0; }
+.weight-label { font-size: 13px; font-weight: 500; color: var(--ink); }
+.weight-bar { height: 20px; border-radius: 2px; background: var(--cofit-dark); min-width: 24px; }
+.weight-bar.l2 { background: var(--cofit-green); }
+.weight-bar.l3 { background: var(--cofit-cyan); }
+.weight-bar.l4 { background: var(--cofit-orange); }
+.weight-value { font-size: 12px; color: var(--ink-mute); text-align: right; font-weight: 500; }
+
+/* ---------- Platform Blocks ---------- */
+.platform-block {
+  background: var(--surface);
+  margin-bottom: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.platform-head {
+  background: var(--cofit-dark);
+  color: white;
+  padding: 11px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.platform-name { font-weight: 600; font-size: 15px; }
+.platform-tag {
+  font-size: 11px;
+  color: var(--cofit-orange);
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.platform-body { padding: 14px 22px; }
+.platform-point {
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 14px;
+  border-bottom: 1px dashed #e5eded;
+  font-size: 14px;
+  line-height: 1.6;
+  align-items: start;
+}
+.platform-point:last-child { border-bottom: none; }
+.platform-point strong {
+  color: var(--cofit-green);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---------- Meta Ads Split ---------- */
+.meta-ads {
+  background: var(--cofit-dark);
+  color: white;
+  padding: 24px 28px;
+  margin-top: 16px;
+  border-radius: 4px;
+}
+.meta-ads-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--cofit-yellow);
+}
+.meta-ads-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 20px;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+}
+.meta-ads-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.meta-ads-col h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: white;
+}
+.meta-ads-col ul { list-style: none; }
+.meta-ads-col li {
+  padding: 7px 0 7px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  position: relative;
+}
+.meta-ads-col li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  width: 5px;
+  height: 5px;
+  background: var(--cofit-orange);
+  border-radius: 50%;
+}
+
+/* ---------- Case Card ---------- */
+.case-card {
+  background: var(--surface);
+  padding: 24px 28px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.case-label {
+  font-size: 11px;
+  color: var(--cofit-green);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+}
+.case-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cofit-dark);
+  margin-bottom: 2px;
+}
+.case-sub {
+  font-size: 13px;
+  color: var(--ink-mute);
+  margin-bottom: 18px;
+}
+.case-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--cofit-dark);
+  border-bottom: 1px solid var(--cofit-dark);
+  margin-bottom: 20px;
+}
+.case-metric {
+  padding: 16px 8px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.case-metric:last-child { border-right: none; }
+.case-metric-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--cofit-green);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.case-metric-val .unit {
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 2px;
+}
+.case-metric-label {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 6px;
+}
+.case-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 18px 0;
+}
+.case-step {
+  background: var(--cofit-orange-soft);
+  padding: 12px 8px;
+  text-align: center;
+  position: relative;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--cofit-dark);
+  border-radius: 3px;
+}
+.case-step::after {
+  content: '→';
+  position: absolute;
+  right: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cofit-orange);
+  font-weight: 700;
+  z-index: 1;
+}
+.case-step:last-child::after { display: none; }
+.case-step-label {
+  font-size: 11px;
+  color: var(--cofit-green);
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.case-insights {
+  background: var(--cofit-yellow-soft);
+  border-left: 3px solid var(--cofit-orange);
+  padding: 16px 20px;
+  margin-top: 14px;
+}
+.case-insights-label {
+  font-size: 11px;
+  color: var(--cofit-dark);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.case-insights ol {
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* ---------- Signal Grid ---------- */
+.signal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.signal-card {
+  padding: 18px 22px;
+  border-radius: 4px;
+}
+.signal-card:nth-child(1) { background: var(--cofit-dark-soft); }
+.signal-card:nth-child(2) { background: var(--cofit-orange-soft); }
+.signal-card:nth-child(3) { background: var(--cofit-cyan-soft); }
+.signal-card:nth-child(4) { background: var(--cofit-yellow-soft); }
+.signal-num {
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.signal-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--cofit-dark);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.signal-body {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+
+/* ---------- Ingredient Cloud ---------- */
+.ingredient-cloud {
+  background: var(--surface);
+  padding: 20px 24px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.ingredient-title {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 75px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e5eded;
+  align-items: start;
+}
+.ingredient-row:last-child { border-bottom: none; }
+.ingredient-cat {
+  font-size: 12px;
+  color: var(--cofit-green);
+  letter-spacing: 0.02em;
+  padding-top: 6px;
+  font-weight: 600;
+}
+.ingredient-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.ingredient-tag {
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  background: var(--cofit-bg);
+  border-radius: 12px;
+  color: var(--ink-soft);
+}
+.ingredient-tag.hot {
+  background: var(--cofit-orange);
+  color: var(--cofit-dark);
+  border-color: var(--cofit-orange);
+  font-weight: 600;
+}
+
+/* ---------- Tool of the week (single) ---------- */
+.tool-card {
+  background: var(--cofit-dark);
+  color: white;
+  padding: 26px 30px;
+  border-radius: 4px;
+}
+.tool-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--cofit-yellow);
+  color: var(--cofit-dark);
+  border-radius: 8px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.tool-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+}
+.tool-desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.tool-how {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 14px 18px;
+  border-radius: 3px;
+  font-size: 13.5px;
+  color: white;
+  line-height: 1.65;
+}
+.tool-how-label {
+  font-size: 11px;
+  color: var(--cofit-orange);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.tool-link {
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.tool-link a { color: var(--cofit-yellow); text-decoration: none; }
+.tool-cta {
+  display: inline-block;
+  margin-top: 18px;
+  background: var(--cofit-yellow);
+  color: var(--cofit-dark);
+  padding: 12px 22px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: transform 0.15s;
+}
+.tool-cta:hover {
+  transform: translateY(-1px);
+  background: #ffd43a;
+}
+
+/* ---------- Citations ---------- */
+.citations {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 22px 26px;
+  border-radius: 4px;
+}
+.citations h4 {
+  font-size: 13px;
+  color: var(--cofit-dark);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.citations ol {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.citations li { margin-bottom: 6px; }
+.citations a {
+  color: var(--cofit-green);
+  text-decoration: none;
+  word-break: break-all;
+}
+.citations a:hover { text-decoration: underline; }
+.citations-note {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #e5eded;
+  line-height: 1.7;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 2px solid var(--cofit-dark);
+  font-size: 12px;
+  color: var(--ink-mute);
+  text-align: center;
+  line-height: 1.8;
+}
+footer .tagline {
+  color: var(--cofit-green);
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 720px) {
+  .container { padding: 20px 16px 60px; }
+  .masthead { gap: 14px; padding-bottom: 16px; margin-bottom: 20px; }
+  .meta { text-align: left; }
+  .meta .issue-num { font-size: 24px; }
+  .brand { flex-wrap: wrap; gap: 10px; }
+  .cofit-logo { height: 28px; }
+  .brand-divider { display: none; }
+
+  .tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .tab { flex-shrink: 0; font-size: 13px; padding: 7px 12px; }
+
+  .lede { padding: 22px 20px; }
+  .lede-hero { font-size: 19px; line-height: 1.45; }
+  .lede-list li { font-size: 14.5px; padding: 12px 0 12px 38px; }
+
+  .section-title { font-size: 20px; }
+  .section-num { font-size: 11px; }
+
+  .topic-grid { grid-template-columns: 1fr; }
+  .signal-grid { grid-template-columns: 1fr; }
+  .meta-ads-split { grid-template-columns: 1fr; gap: 20px; }
+  .meta-ads { padding: 22px 22px; }
+
+  .platform-point {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 10px 0;
+  }
+  .platform-head { padding: 11px 16px; }
+  .platform-body { padding: 12px 18px; }
+  .platform-tag { font-size: 11px; }
+
+  .case-card { padding: 22px 20px; }
+  .case-metrics { grid-template-columns: 1fr 1fr 1fr; }
+  .case-metric { padding: 14px 4px; }
+  .case-metric-val { font-size: 19px; }
+  .case-metric-val .unit { font-size: 11px; }
+  .case-metric-label { font-size: 11px; }
+
+  .case-flow {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .case-step:nth-child(2)::after { display: none; }
+  .case-step { padding: 12px 10px; font-size: 12.5px; }
+
+  .radar-card { padding: 18px 20px; }
+  .radar-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .radar-name { font-size: 15.5px; }
+
+  .ingredient-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .ingredient-cat { padding-top: 0; }
+
+  .tool-card { padding: 22px 22px; }
+  .tool-name { font-size: 19px; }
+
+  .weight-row { grid-template-columns: 50px 1fr 44px; gap: 8px; }
+}
+
+@media (max-width: 400px) {
+  .case-metric-val { font-size: 16px; }
+  .case-flow { grid-template-columns: 1fr; }
+  .case-step::after { display: none; }
+  .lede-hero { font-size: 17px; }
+  .issue-title .zh { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="brand">
+    <img class="cofit-logo" src="data:image/png;base64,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" alt="Cofit" />
+    <div class="brand-divider"></div>
+    <div class="issue-title">
+      <span class="zh">網紅中心週報</span>
+      <span class="en">KOL Weekly Pulse</span>
+    </div>
+  </div>
+  <div class="meta">
+    <span class="issue-num">#016</span>
+    2026 · 12 · 01 發布
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active">#016（本週）</button>
+  <span class="tab-note">歷史週報請至入口頁查看</span>
+</div>
+
+<!-- LEDE -->
+<div class="lede">
+  <span class="lede-label">本週三個訊號</span>
+  <div class="lede-hero">
+    年末內容，<em>回顧</em>與<em>好眠</em><br>最有共鳴。
+  </div>
+  <ol class="lede-list">
+    <li>🆕 Spotify Wrapped 預計<strong>12 月初</strong>上線</li>
+    <li>Meta 合作廣告年增 97%：<strong>創作者素材</strong>當廣告</li>
+    <li>北市食品違規廣告，<strong>減肥瘦身</strong>件數最多</li>
+  </ol>
+</div>
+
+<!-- SECTION 01: 新星雷達 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">01 / RADAR</span>
+    <h2 class="section-title">本週新星雷達</h2>
+  </div>
+  <p style="font-size: 13px; color: var(--ink-mute); margin-bottom: 16px; line-height: 1.6;">本期主軸是「年末好眠、壓力與回顧」。名單已比對【重要】2026 KOL 網紅表單（5 位皆不在表單內），並避開 #013–#015 推薦過的帳號；標示「內部」者為 Cofit／初日自家人員（本期無）。每張卡都做了競品檢查（自己賣減重課程、營養諮詢、飲食方案、線上陪跑，或賣蛋白飲、保健品的不列入）。<strong>本期不足之處：</strong>粉絲數全部查不到（寫「待查證」），5 位的 IG 帳號代號都未能直接開帳號確認；整理師 Blair 的全名與帳號未查到，只確認有受訪影片。醫師與心理師一律只做衛教，不背書產品功效（醫師法 §25）。</p>
+  <div class="radar-list">
+
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">陳錫中醫師｜精神科・睡眠醫學（臺大醫院）</div>
+        <span class="radar-scale">醫學中心醫師 · 粉絲數待查證</span>
+      </div>
+      <div class="radar-handle">社群帳號待查證 · 《康健》Podcast《請問好醫生》來賓</div>
+      <div class="radar-why">臺大醫學院精神科教授、臺大醫院精神醫學部心身醫學科主任，《康健》2026 年度好醫生。今年在《請問好醫生》上下集談「睡眠焦慮」與常見迷思：智慧手錶的睡眠分數會不會讓人更焦慮、安眠藥、助眠 App 與睡前藍光。</div>
+      <div class="radar-fit"><strong>適合切角：</strong>「年末睡不好，先別急著買東西」衛教訪談：醫師講作息與睡眠焦慮，Cofit 營養師接手講晚餐時間與聚餐後怎麼吃；不談任何保健品，也不說「吃什麼會好睡」</div>
+      <div style="font-size: 12.5px; color: var(--ink-mute); margin: 8px 0; line-height: 1.6;"><strong style="color: var(--cofit-coral);">競品檢查 △</strong> 醫學中心醫師，未見減重課程、飲食方案或保健品；《康健》介紹他在發展數位化睡眠健康工具，洽談前請確認是否有自家付費 App 或課程</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">為什麼本週選他</span>
+        對應熱度 #2「年末睡不好」與產業訊號 01：慢性失眠盛行率約 10.7%。他談的「越在意睡眠分數越睡不著」，正好接到 Meta 廣告區提醒的「不寫助眠功效」：用行為衛教取代產品承諾。
+      </div>
+      <a class="radar-link" href="https://www.commonhealth.com.tw/article/94367" target="_blank">▸ 收聽《請問好醫生》</a>
+    </div>
+
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">陳品皓｜臨床心理師（米露谷心理治療所）</div>
+        <span class="radar-scale">心理專業 · 作家 · 粉絲數待查證</span>
+      </div>
+      <div class="radar-handle">社群帳號待查證 · 著有《心理韌性》《過曝世代》</div>
+      <div class="radar-why">長期做兒童青少年心理與自我認同議題。今年 7 月上《104 職涯診所》兩集，談「明明很努力卻覺得自己不夠好」和高壓工作者怎麼判斷自己已經壓力超載，用 CPU 負荷比喻心理狀態，講法生活化。</div>
+      <div class="radar-fit"><strong>適合切角：</strong>「年末檢討別變成自責」：心理師講怎麼看待今年沒做到的目標，Cofit 營養師接「明年只改一個習慣」，導到一月開班的八週課程；不談體重焦慮、不放身材對比</div>
+      <div style="font-size: 12.5px; color: var(--ink-mute); margin: 8px 0; line-height: 1.6;"><strong style="color: var(--cofit-coral);">競品檢查 △</strong> 心理治療所提供心理服務，不是飲食或減重方案；未查到保健品或蛋白飲合作，洽談前請看近期業配</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">為什麼本週選他</span>
+        對應熱度 #1「年度回顧季」：回顧內容一不小心就變成「今年又沒瘦」。由心理師先把框架換成「看見自己做到什麼」，Cofit 的年度回顧卡（案例 01）才不會踩到身材焦慮。
+      </div>
+      <a class="radar-link" href="https://blog.104.com.tw/104data-clinicpodcast-ep626/" target="_blank">▸ 收聽 104 職涯診所 EP626</a>
+    </div>
+
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">Podcast《你的心理師上線中》</div>
+        <span class="radar-scale">心理健康 Podcast · 聽眾數待查證</span>
+      </div>
+      <div class="radar-handle">鏡好聽 × 旭立文教基金會 · Apple Podcasts／Spotify 搜尋節目名稱</div>
+      <div class="radar-why">由專業心理師主持，聊常見的情緒困擾、關係議題與自我照顧，已做到第四季。第三方平台顯示它在 Apple Podcasts 台灣「健康與體能」分類約第 40 名（日期未標示）；Apple 頁面可見最新一集是 S04EP10〈我們如何迎接「老」〉，標示 2025/12。</div>
+      <div class="radar-fit"><strong>適合切角：</strong>當來賓而不是只買口播：Cofit 營養師上節目談「情緒性進食」與年末聚餐壓力，主持人心理師談情緒、營養師談怎麼吃，片尾口播八週課程體驗碼</div>
+      <div style="font-size: 12.5px; color: var(--ink-mute); margin: 8px 0; line-height: 1.6;"><strong style="color: var(--cofit-coral);">競品檢查 △</strong> 基金會與媒體合製的心理節目，未見飲食或保健品品類；但最新集數停在 2025/12，<strong>請先確認是否還在更新</strong>，沒更新就改找主持心理師個人合作</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">為什麼本週選它</span>
+        對應平台區 Podcast：Wrapped 年度回顧把 Podcast 也排進「年度最愛」。心理類節目的聽眾本來就在找「怎麼照顧自己」，和熱度 #2 的好眠、壓力題材最接近。
+      </div>
+      <a class="radar-link" href="https://podcasts.apple.com/podcast/id1769977456" target="_blank">▸ 前往 Apple Podcasts</a>
+    </div>
+
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">Blair｜專業整理師</div>
+        <span class="radar-scale">居家整理 · 生活風格 · 粉絲數待查證</span>
+      </div>
+      <div class="radar-handle">全名與 IG 帳號待查證（2026/2 受訪影片：早安健康）</div>
+      <div class="radar-why">今年 2 月在早安健康的影片裡講「整理和打掃不一樣」，主張先理物品、再清髒汙。年末大掃除是 12 月到過年的固定話題，整理師的內容實用、好拍，也容易被收藏。</div>
+      <div class="radar-fit"><strong>適合切角：</strong>「年末冰箱與廚房整理」：整理師教怎麼清出空間，Cofit 營養師教整理完怎麼補貨，讓三餐比較好準備；生活感強、沒有體重數字</div>
+      <div style="font-size: 12.5px; color: var(--ink-mute); margin: 8px 0; line-height: 1.6;"><strong style="color: var(--cofit-coral);">競品檢查 △</strong> 整理收納服務，非飲食或減重方案；但本期查不到個人帳號，無法看近期業配，洽談前請先確認身分與合作品類</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">為什麼本週選她</span>
+        對應聯名提案 03（元旦新年第一步）與熱度 #1：年末回顧之後就是「清空、重來」。先整理廚房，再開始一月的八週課程，是很自然的內容順序。
+      </div>
+      <a class="radar-link" href="https://edh.tw/videos/EsRRefA" target="_blank">▸ 觀看受訪影片</a>
+    </div>
+
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">30 節約男子｜小資理財生活</div>
+        <span class="radar-scale">小資族 · 可能為中小型帳號 · 粉絲數待查證</span>
+      </div>
+      <div class="radar-handle">IG 帳號代號待查證（可搜尋「30節約男子」）</div>
+      <div class="radar-why">《今周刊》報導過的 IG 帳號，以小資族為主要受眾，靠長期穩定更新與品牌合作變現。報導是 2024 年的，帳號目前是否仍活躍、規模多大都要先確認。</div>
+      <div class="radar-fit"><strong>適合切角：</strong>「雙 12 前先算一筆健康帳」：外食一個月花多少、自己備一部分午餐能省多少，Cofit 營養師給一份「預算內吃得夠」的組合；用省錢角度帶飲食，不用減重角度</div>
+      <div style="font-size: 12.5px; color: var(--ink-mute); margin: 8px 0; line-height: 1.6;"><strong style="color: var(--cofit-coral);">競品檢查 △</strong> 理財生活帳號，未見飲食課程或保健品；但理財帳號常接保險、信用卡、保健品業配，洽談前請確認近期有無蛋白飲、保健品同品類</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">為什麼本週選他</span>
+        對應平台區與案例 02：合作廣告讓「小帳號的好素材」也能放大投放。省錢＋吃飽的題材在雙 12 前最有共鳴，素材授權後可以直接做成合作廣告。
+      </div>
+      <a class="radar-link" href="https://www.businesstoday.com.tw/article/category/183012/post/202411110001/" target="_blank">▸ 閱讀今周刊報導</a>
+    </div>
+
+  </div>
+</section>
+<!-- SECTION 02: 品牌跨界聯名 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">02 / COLLAB</span>
+    <h2 class="section-title">品牌跨界聯名・檔期合作</h2>
+  </div>
+  <p style="font-size: 13px; color: var(--ink-mute); margin-bottom: 16px; line-height: 1.6;">分兩段：上段是最近的聯名與檔期動態（內容為媒體報導，最終辦法以品牌官方公告為準）；下段是 Cofit 可主動提案的跨界方向。已排除 KOL 表單上已合作的品牌（如「Cofit 夏季團購 ft. 迪卡儂」）；和 Cofit 自家產品（蛋白飲、保健品、一對一、八週課程）同品類的只列「競品觀察」、不推合作。下段為策略發想，品牌皆未接洽。</p>
+
+  <div style="font-size: 13px; font-weight: 700; color: var(--cofit-dark); margin: 4px 0 10px;">最新聯名與檔期動態</div>
+  <div class="signal-grid">
+    <div class="signal-card">
+      <div class="signal-num">🆕 運動品牌 × 女裝電商 · 11/27 起</div>
+      <div class="signal-title">PUMA × PAZZO 聖誕「慵懶週末」系列</div>
+      <div class="signal-body">SPEEDCAT OG 推玫瑰粉、丹寧藍兩色（3,280 元），買指定鞋款送 PAZZO 角色「捲捲貓」吊飾與毛衣（數量有限）；12/1 起 PAZZO 官網滿 3,500 元送提袋。<strong>學什麼：</strong>電商自家 IP 角色換上合作品牌造型，讓聯名在社群上有「可以收集」的東西</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">戶外品牌 × 設計師 · 11/5 起</div>
+      <div class="signal-title">The North Face × Cecilie Bahnsen</div>
+      <div class="signal-body">共 7 款，台北 101 門市獨家販售；同一位設計師 11/20 也和 UNIQLO 推第二彈（#015 介紹過）。<strong>學什麼：</strong>同一位設計師同時跨平價與機能品牌，各自用「獨家門市」或「指定店」分流，不互相搶客</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">咖啡 × IP 集點 · 延續至 12/22</div>
+      <div class="signal-title">7-ELEVEN CITY PRIMA × Hello Kitty 丹寧集點</div>
+      <div class="signal-body">#015 介紹過的集點檔期進入後半段，集滿 6 點加價購丹寧包、保溫杯。<strong>學什麼：</strong>四週的集點期剛好橫跨交換禮物季；Cofit 若做「21 天習慣」活動，也可以把結束日排在聖誕前，讓贈品變成禮物</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">音樂平台年度回顧 · 預計 12 月初</div>
+      <div class="signal-title">Spotify Wrapped 2026（日期未官方公布）</div>
+      <div class="signal-body">Official Charts 預測 12/2，過去五屆都在週三上線。去年版本首日逾 2 億人互動、5 億次分享（Spotify 自報）。<strong>學什麼：</strong>品牌不用自己做年度回顧也能搭上：開「我的 Wrapped ＋我的 2026 健康習慣」分享串（詳見案例 01）</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">競品觀察 · 蛋白飲／保健品</div>
+      <div class="signal-title">本期未查到同品類新聯名</div>
+      <div class="signal-body">#012 起追蹤的 BASE&amp;U ×《進擊的巨人》已於 11/26 結束，本期沒查到蛋白飲、保健品的新聯名或續推。<strong>學什麼：</strong>年節禮盒檔（1 月）通常是保健品聯名高峰，下期起持續觀察</div>
+    </div>
+  </div>
+
+  <div style="font-size: 13px; font-weight: 700; color: var(--cofit-dark); margin: 22px 0 10px;">推薦 Cofit 可以主動提案的跨界合作</div>
+  <div class="radar-list">
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">寢具／床墊品牌（年末好眠檔）</div>
+        <span class="radar-scale">好眠週 × 營養師 · 12 月</span>
+      </div>
+      <div class="radar-why"><strong>提案：</strong>「年末好眠週」：寢具品牌負責睡眠環境，Cofit 營養師負責「晚餐幾點吃、聚餐後怎麼收」，再邀一位睡眠專科醫師（如雷達 陳錫中醫師）做一場衛教直播。寢具品牌的客群本來就在意睡眠，和八週課程的「作息＋飲食」主張接得上。</div>
+      <div class="radar-fit"><strong>業績怎麼來：</strong>寢具品牌購買滿額送八週課程體驗週；Cofit 學員專屬寢具折扣碼，雙方用兌換碼對帳</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">注意</span>
+        食品與課程文案都不寫「助眠」「改善失眠」；寢具品牌若同時賣睡眠保健品（如含 GABA、鎂的產品），屬撞品類，只做內容合作；醫師只講衛教，不和任何產品同框。
+      </div>
+    </div>
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">運動手錶／健康 App（年度健康回顧）</div>
+        <span class="radar-scale">年度回顧 × 習慣 · 12 月–1 月</span>
+      </div>
+      <div class="radar-why"><strong>提案：</strong>「我的 2026 健康回顧」：手錶或計步 App 用戶輸出年度步數、運動天數，Cofit 提供營養師版的回顧模板（今年最常吃的早餐、最想改的一個習慣），做成可分享的年度卡。搭 Wrapped 的分享熱潮，素材天生適合限動。</div>
+      <div class="radar-fit"><strong>業績怎麼來：</strong>回顧卡最後一格「2027 想改的一個習慣」QR 導到一月梯次八週課程，用品牌專屬碼看轉換；手錶品牌拿到年末互動內容</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">注意</span>
+        回顧卡不放體重、體脂數字，只放「做到幾天」；呼應陳錫中醫師的提醒，不鼓勵用睡眠分數自評；用戶資料只在其裝置上產生，不回收個資。
+      </div>
+    </div>
+    <div class="radar-card">
+      <div class="radar-head">
+        <div class="radar-name">元旦健走／跨年路跑活動主辦方</div>
+        <span class="radar-scale">新年第一步 · 1/1</span>
+      </div>
+      <div class="radar-why"><strong>提案：</strong>「新年第一步，第一餐也算」：在元旦健走這類全民活動設 Cofit 營養師攤位或線上直播，教「走完這一餐怎麼吃」，現場掃碼領「一月習慣挑戰」任務卡。新年目標是一年裡最多人想開始的時候。</div>
+      <div class="radar-fit"><strong>業績怎麼來：</strong>任務卡連到一月梯次八週課程早鳥價，以活動專屬碼對帳；主辦方拿到專業的健康內容與攤位互動</div>
+      <div class="radar-this-week">
+        <span class="radar-this-week-label">注意</span>
+        元旦活動多由政府或基金會主辦，商業露出限制較多，要提早接洽；文案不寫「新年瘦 X 公斤」；活動若有保健品或蛋白飲贊助商，屬撞品類，先確認再提。
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 03: 熱度話題 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">03 / HEAT</span>
+    <h2 class="section-title">熱度與話題榜</h2>
+  </div>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="topic-num">TOPIC 01 · 🆕</div>
+      <div class="topic-title">年度回顧季開跑</div>
+      <div class="topic-body">Wrapped 預計 12 月初上線；去年首日 2 億人互動、5 億次分享（Spotify 自報）</div>
+      <div class="topic-take">
+        <span class="topic-take-label">OUR TAKE</span>
+        幫學員做年度回顧卡，只放習慣、不放體重
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-num">TOPIC 02</div>
+      <div class="topic-title">年末睡不好</div>
+      <div class="topic-body">台灣睡眠醫學會統計慢性失眠盛行率約 10.7%；聚餐、趕年終更容易晚睡</div>
+      <div class="topic-take">
+        <span class="topic-take-label">OUR TAKE</span>
+        講晚餐時間與作息，不碰「助眠」功效
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-num">TOPIC 03</div>
+      <div class="topic-title">創作者素材變廣告主力</div>
+      <div class="topic-body">Meta 第三季合作廣告年增逾 97%，年化營收突破 150 億美元</div>
+      <div class="topic-take">
+        <span class="topic-take-label">OUR TAKE</span>
+        簽約就談素材授權，好內容直接投放
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 04: 平台動態 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">04 / PLATFORMS</span>
+    <h2 class="section-title">平台動態速報</h2>
+  </div>
+
+  <div class="weight-bars">
+    <div class="weight-title">Meta 2026 第三季年增率（10/21 財報電話會議；以合作廣告為最長條）</div>
+    <div class="weight-row" style="grid-template-columns: 96px 1fr 72px;">
+      <div class="weight-label">合作廣告</div>
+      <div class="weight-bar" style="width: 100%;"></div>
+      <div class="weight-value">97%+</div>
+    </div>
+    <div class="weight-row" style="grid-template-columns: 96px 1fr 72px;">
+      <div class="weight-label">總營收</div>
+      <div class="weight-bar l2" style="width: 26.8%;"></div>
+      <div class="weight-value">+26%</div>
+    </div>
+    <div class="weight-row" style="grid-template-columns: 96px 1fr 72px;">
+      <div class="weight-label">平均廣告價格</div>
+      <div class="weight-bar l2" style="width: 14.4%;"></div>
+      <div class="weight-value">+14%</div>
+    </div>
+    <div class="weight-row" style="grid-template-columns: 96px 1fr 72px;">
+      <div class="weight-label">廣告曝光</div>
+      <div class="weight-bar l2" style="width: 10.3%;"></div>
+      <div class="weight-value">+10%</div>
+    </div>
+  </div>
+
+  <div class="platform-block">
+    <div class="platform-head">
+      <span class="platform-name">Instagram</span>
+      <span class="platform-tag">CORE</span>
+    </div>
+    <div class="platform-body">
+      <div class="platform-point">
+        <strong>長影音「Features」測試中（最長 90 分鐘）</strong>
+        <span>10 月底起在巴西、美國找部分創作者測試橫式長影片，可從 3 分鐘內的 Reels 連到完整版，鎖定 Podcast、喜劇創作者。台灣上線時間未公布；先記下：Podcast 型合作未來可能整集放上 IG</span>
+      </div>
+      <div class="platform-point">
+        <strong>被標記的貼文可以放上自己的主頁</strong>
+        <span>9 月起，被標記的貼文可直接加到自己的主頁格狀版面，不必重發。多位創作者一起拍的合作貼文，每個人都能展示在自己主頁；合作時記得標記 Cofit 官方帳號</span>
+      </div>
+      <div class="platform-point">
+        <strong>提醒：限動可編輯 15 分鐘（#015）</strong>
+        <span>改過會顯示「已編輯」。年末檔期限動多，價格與優惠碼仍要事前審稿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="platform-block">
+    <div class="platform-head">
+      <span class="platform-name">Facebook</span>
+      <span class="platform-tag">STILL MATTERS</span>
+    </div>
+    <div class="platform-body">
+      <div class="platform-point">
+        <strong>Creator Marketing Hub 全球開放</strong>
+        <span>Meta 第三季財報表示已對所有廣告主完成上線，可搜尋的創作者超過 1,000 萬名；正把 AI 商務助理整合進來，讓廣告主用對話找創作者。台灣介面是否已有 AI 搜尋未確認</span>
+      </div>
+      <div class="platform-point">
+        <strong>合作廣告可接商品目錄</strong>
+        <span>年末檔期 Meta 讓合作廣告搭配 Advantage+ 目錄廣告，創作者影片下方直接帶商品。Cofit 蛋白飲、保健品可試，但文案仍受食品廣告規範</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="platform-block">
+    <div class="platform-head">
+      <span class="platform-name">Threads</span>
+      <span class="platform-tag">HEALTH TALK</span>
+    </div>
+    <div class="platform-body">
+      <div class="platform-point">
+        <strong>本週未查到新的 Threads 官方更新</strong>
+        <span>第三方整理最後更新在 11/9（#014、#015 已介紹）。台灣仍未開放 Threads Friends</span>
+      </div>
+      <div class="platform-point">
+        <strong>Podcast 工具可以用了</strong>
+        <span>9 月起 Threads 支援 Podcast 創作者分享逐字稿、推廣單集、看導流數據。和 Podcast 合作時，可請節目用 Threads 發「本集重點」串文，追蹤導流</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="platform-block">
+    <div class="platform-head">
+      <span class="platform-name">Podcast</span>
+      <span class="platform-tag">NICHE WINS</span>
+    </div>
+    <div class="platform-body">
+      <div class="platform-point">
+        <strong>🆕 Wrapped 季：Podcast 也會上「年度最愛」</strong>
+        <span>Spotify 尚未公布日期，第三方預測 12/2。去年版本有 Podcaster 錄給聽眾的感謝片段。合作中的節目若進聽眾年度榜，是轉發與口播的好時機</span>
+      </div>
+      <div class="platform-point">
+        <strong>先確認更新頻率</strong>
+        <span>雷達《你的心理師上線中》Apple 頁面最新一集標示 2025/12。合作前看近 3 個月有沒有更新，沒更新就改談主持人個人帳號</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-ads">
+    <div class="meta-ads-title">Meta 廣告與審核：本週怎麼過審又吸睛</div>
+    <div class="meta-ads-sub">FIXED COLUMN · 每週固定追蹤</div>
+    <div class="meta-ads-split">
+      <div class="meta-ads-col">
+        <h4>🌿 保健品方向</h4>
+        <ul>
+          <li>臺北市 115 年上半年食品違規廣告 157 件、罰 1,695 萬元；食品類以<strong style="color: var(--cofit-yellow); font-weight: 600;">減肥瘦身（29 件）、皮膚美容（28 件）</strong>最多，違規廣告 78.7% 在網路</li>
+          <li>年末好眠題材：食品不能寫「助眠」「改善睡眠」「舒緩壓力」，諧音或暗示也算；改寫成作息與飲食習慣</li>
+          <li>合作廣告用創作者名義投放，內容仍算 Cofit 的食品廣告；名人代言違規最高可加權 3 倍處罰，創作者腳本照樣要審</li>
+          <li>飲食、健康、減重類產品廣告維持<strong style="color: var(--cofit-yellow); font-weight: 600;">鎖定 18 歲以上</strong></li>
+        </ul>
+      </div>
+      <div class="meta-ads-col">
+        <h4>📚 八週課程方向</h4>
+        <ul>
+          <li>減重相關廣告維持 18+；素材不出現藥名、針劑、前後對比照</li>
+          <li>年度回顧素材：學員分享「今年做到的一個習慣」，不放公斤數、不放體態對比</li>
+          <li>一月梯次預熱：「新年第一個習慣」切角，12 月先累積名單，1 月再投轉換</li>
+          <li>合作廣告：雙 11、雙 12 期間表現好的創作者影片，簽約時就談好素材授權期，直接投給互動過的受眾</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 05: 案例拆解 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">05 / CASE</span>
+    <h2 class="section-title">本週案例拆解</h2>
+  </div>
+  <p style="font-size: 13px; color: var(--ink-mute); margin-bottom: 14px; line-height: 1.6;">本週查不到新的台灣億元級網紅團購（本季最大仍是 #011／#013 拆解過的蒂蒂生日團）。所以本期看兩個年末最值得學的機制：案例 01 是一年一度的分享型活動，案例 02 是創作者素材變成廣告的平台數據。</p>
+  <div class="case-card" style="margin-bottom: 14px;">
+    <div class="case-label">CASE STUDY 01 · 年度回顧 · 全球（2025 版）</div>
+    <div class="case-title">Spotify Wrapped 2025：首日 2 億人互動</div>
+    <div class="case-sub">數字為 Spotify 自報的「互動用戶」與「分享次數」（含截圖、下載），非獨立稽核；2026 版尚未上線</div>
+    <div class="case-metrics">
+      <div class="case-metric">
+        <div class="case-metric-val">2<span class="unit">億+</span></div>
+        <div class="case-metric-label">首 24 小時互動用戶（年增 19%）</div>
+      </div>
+      <div class="case-metric">
+        <div class="case-metric-val">5<span class="unit">億+</span></div>
+        <div class="case-metric-label">首日分享次數（年增 41%）</div>
+      </div>
+      <div class="case-metric">
+        <div class="case-metric-val">9<span class="unit">位</span></div>
+        <div class="case-metric-label">Wrapped Party 可邀好友數</div>
+      </div>
+    </div>
+    <div class="case-flow">
+      <div class="case-step">
+        <span class="case-step-label">HOOK</span>
+        「你的一年」只屬於你
+      </div>
+      <div class="case-step">
+        <span class="case-step-label">鋪陳</span>
+        一頁一頁揭曉，像拆禮物
+      </div>
+      <div class="case-step">
+        <span class="case-step-label">切入</span>
+        聆聽年齡、和朋友比一比
+      </div>
+      <div class="case-step">
+        <span class="case-step-label">CTA</span>
+        一鍵分享到限動
+      </div>
+    </div>
+    <div class="case-insights">
+      <div class="case-insights-label">KEY INSIGHTS</div>
+      <ol>
+        <li>用戶分享的是「自己」，不是品牌；品牌只是相框。Cofit 的學員年度卡也該讓學員當主角，Cofit logo 放角落就好</li>
+        <li>2025 版加入和朋友比較的玩法，分享數成長比互動成長快一倍多。八週課程的「同梯回顧」或「和夥伴一起挑戰」可以參考這個社交設計</li>
+        <li>健康類回顧要小心比較心理：只比「做到幾天」，不比體重與體態（呼應雷達 陳品皓「年末檢討別變成自責」）</li>
+      </ol>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-label">CASE STUDY 02 · 平台 · Meta 2026 第三季</div>
+    <div class="case-title">Meta 合作廣告：創作者內容年化 150 億美元</div>
+    <div class="case-sub">數字為 Meta 財務長 Susan Li 在 10/21 財報電話會議的說法；「年化營收」為推估值，不是單季實收</div>
+    <div class="case-metrics">
+      <div class="case-metric">
+        <div class="case-metric-val">97<span class="unit">%+</span></div>
+        <div class="case-metric-label">合作廣告年增率</div>
+      </div>
+      <div class="case-metric">
+        <div class="case-metric-val">150<span class="unit">億美元</span></div>
+        <div class="case-metric-label">年化營收（run-rate）</div>
+      </div>
+      <div class="case-metric">
+        <div class="case-metric-val">1,000<span class="unit">萬+</span></div>
+        <div class="case-metric-label">Creator Marketing Hub 可搜尋創作者</div>
+      </div>
+    </div>
+    <div class="case-flow">
+      <div class="case-step">
+        <span class="case-step-label">HOOK</span>
+        創作者用自己口吻發文
+      </div>
+      <div class="case-step">
+        <span class="case-step-label">鋪陳</span>
+        品牌取得素材授權
+      </div>
+      <div class="case-step">
+        <span class="case-step-label">切入</span>
+        以創作者＋品牌雙名義投放
+      </div>
+      <div class="case-step">
+        <span class="case-step-label">CTA</span>
+        接商品目錄或課程頁
+      </div>
+    </div>
+    <div class="case-insights">
+      <div class="case-insights-label">KEY INSIGHTS</div>
+      <ol>
+        <li>同期 Meta 廣告平均價格年增 14%，曝光只增 10%：廣告越來越貴，品牌把預算押在「看起來不像廣告」的創作者內容上</li>
+        <li>合作的價值不只在發文那天：合約裡先寫清楚素材授權期與可投放平台，一支好內容能用上整個檔期（雷達 30 節約男子這類中小帳號特別適合）</li>
+        <li>用創作者名義投放，合規責任還是在 Cofit：腳本審稿要和自家廣告同一套標準（見 Meta 廣告區）</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- SECTION 06: 產業訊號 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">06 / INDUSTRY</span>
+    <h2 class="section-title">保健品 / Cofit 產業訊號</h2>
+  </div>
+  <div class="signal-grid">
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 01</div>
+      <div class="signal-title">慢性失眠盛行率約 10.7%</div>
+      <div class="signal-body">TVBS 健康 2.0 引述台灣睡眠醫學會統計，高齡者與女性風險較高；失眠超過 3 個月且影響生活，應就醫。睡眠是年末熱門題材，但食品不能宣稱助眠，內容要交給醫師講衛教</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 02</div>
+      <div class="signal-title">減肥瘦身是食品違規廣告第一名</div>
+      <div class="signal-body">臺北市衛生局公布 115 年上半年：食藥粧違規廣告 235 件、罰 2,628 萬元，食品占 157 件；食品違規以減肥瘦身 29 件最多、皮膚美容 28 件次之。Cofit 的課程與保健品素材都在高風險區</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 03</div>
+      <div class="signal-title">國人一年平均吃 6.6 項保健品</div>
+      <div class="signal-body">好食課《2026 國人保健食品消費大調查》：最常吃的依序是 B 群、葉黃素、益生菌、維生素 C、魚油／藻油。調查為業者發表，樣本與方法未在報導中說明</div>
+    </div>
+    <div class="signal-card">
+      <div class="signal-num">SIGNAL 04</div>
+      <div class="signal-title">廣告變貴，創作者內容變主力</div>
+      <div class="signal-body">Meta 第三季平均廣告價格年增 14%、合作廣告年增逾 97%。Cofit 合作 KOL 時把「素材授權」當成標準條款，比每檔重新找人更划算</div>
+    </div>
+  </div>
+  <div class="ingredient-cloud">
+    <div class="ingredient-title">熱門成分關鍵字 · 常見詞彙（僅標有數據支持者為 HOT，數據來自好食課 2026 調查前五名）</div>
+    <div class="ingredient-row">
+      <div class="ingredient-cat">睡眠壓力</div>
+      <div class="ingredient-tags">
+        <span class="ingredient-tag hot">B 群</span>
+        <span class="ingredient-tag">鎂</span>
+        <span class="ingredient-tag">好眠（年末話題，不可宣稱）</span>
+      </div>
+    </div>
+    <div class="ingredient-row">
+      <div class="ingredient-cat">腸胃</div>
+      <div class="ingredient-tags">
+        <span class="ingredient-tag hot">益生菌</span>
+        <span class="ingredient-tag">膳食纖維</span>
+        <span class="ingredient-tag">聚餐季（話題）</span>
+      </div>
+    </div>
+    <div class="ingredient-row">
+      <div class="ingredient-cat">美容</div>
+      <div class="ingredient-tags">
+        <span class="ingredient-tag hot">葉黃素</span>
+        <span class="ingredient-tag hot">維生素 C</span>
+        <span class="ingredient-tag">膠原蛋白（違規高風險類）</span>
+      </div>
+    </div>
+    <div class="ingredient-row">
+      <div class="ingredient-cat">代謝</div>
+      <div class="ingredient-tags">
+        <span class="ingredient-tag hot">魚油／藻油</span>
+        <span class="ingredient-tag">蛋白質</span>
+        <span class="ingredient-tag">新年目標（話題）</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTION 07: 本週工具 (single) -->
+<section>
+  <div class="section-header">
+    <span class="section-num">07 / TOOL</span>
+    <h2 class="section-title">本週工具</h2>
+  </div>
+  <div class="tool-card">
+    <span class="tool-badge">馬上可用</span>
+    <div class="tool-name">Meta Creator Marketing Hub（創作者行銷中心）</div>
+    <div class="tool-desc">在 Meta 商務工具裡找 Facebook／IG 創作者、看對方的受眾與過往表現，並管理合作與合作廣告授權。Meta 表示第三季已對所有廣告主開放。</div>
+    <div class="tool-how">
+      <span class="tool-how-label">本週怎麼用</span>
+      ① 用「睡眠」「心理」「整理」「省錢」等關鍵字搜，補足本期雷達查不到的粉絲數與帳號（對應雷達 5 位的「待查證」）。② 把雙 11、雙 12 表現好的合作貼文整理出來，向創作者申請合作廣告授權（對應案例 02）。③ 新簽約的合作，把授權期與可投放平台寫進合約。
+    </div>
+    <a class="tool-cta" href="https://business.facebook.com/" target="_blank">
+      🤝 前往 Meta 創作者工具
+    </a>
+    <div class="tool-link">入口與功能名稱依帳號地區而異，台灣介面若找不到 AI 搜尋屬正常；投放前創作者腳本照樣審稿</div>
+  </div>
+</section>
+<!-- SECTION 08: 資料來源 -->
+<section>
+  <div class="section-header">
+    <span class="section-num">08 / SOURCES</span>
+    <h2 class="section-title">資料來源與延伸閱讀</h2>
+  </div>
+  <div class="citations">
+    <h4>本週引用來源（按出現順序）</h4>
+    <ol>
+      <li>康健 —《請問好醫生》陳錫中醫師談睡眠迷思<br><a href="https://www.commonhealth.com.tw/article/94367" target="_blank">https://www.commonhealth.com.tw/article/94367</a></li>
+      <li>104 職涯診所 Podcast EP625 — 陳品皓談焦慮與「不夠好」<br><a href="https://blog.104.com.tw/104data-clinicpodcast-ep625/" target="_blank">https://blog.104.com.tw/104data-clinicpodcast-ep625/</a></li>
+      <li>104 職涯診所 Podcast EP626 — 陳品皓談壓力超載<br><a href="https://blog.104.com.tw/104data-clinicpodcast-ep626/" target="_blank">https://blog.104.com.tw/104data-clinicpodcast-ep626/</a></li>
+      <li>Apple Podcasts —《你的心理師上線中》<br><a href="https://podcasts.apple.com/podcast/id1769977456" target="_blank">https://podcasts.apple.com/podcast/id1769977456</a></li>
+      <li>Rephonic —《你的心理師上線中》節目資料（排名參考）<br><a href="https://rephonic.com/podcasts/ni-de-xin-li-shi-shang-xian-zhong" target="_blank">https://rephonic.com/podcasts/ni-de-xin-li-shi-shang-xian-zhong</a></li>
+      <li>早安健康 — 整理師 Blair：先理物品、再清髒汙<br><a href="https://edh.tw/videos/EsRRefA" target="_blank">https://edh.tw/videos/EsRRefA</a></li>
+      <li>今周刊 — IG 帳號「30 節約男子」經營與變現（2024）<br><a href="https://www.businesstoday.com.tw/article/category/183012/post/202411110001/" target="_blank">https://www.businesstoday.com.tw/article/category/183012/post/202411110001/</a></li>
+      <li>Beauty321 — PUMA × PAZZO 聖誕 SPEEDCAT<br><a href="https://www.beauty321.com/post/70429" target="_blank">https://www.beauty321.com/post/70429</a></li>
+      <li>KingAutos — PUMA × PAZZO 11/27 贈品活動<br><a href="https://www.kingautos.net/366207" target="_blank">https://www.kingautos.net/366207</a></li>
+      <li>Beauty321 — UNIQLO／The North Face × Cecilie Bahnsen<br><a href="https://www.beauty321.com/post/73668" target="_blank">https://www.beauty321.com/post/73668</a></li>
+      <li>Beauty321 — 7-11 CITY PRIMA × Hello Kitty 集點<br><a href="https://www.beauty321.com/post/73740" target="_blank">https://www.beauty321.com/post/73740</a></li>
+      <li>Official Charts — Spotify Wrapped 2026 預測上線日<br><a href="https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/" target="_blank">https://www.officialcharts.com/chart-news/spotify-wrapped-2026-release-date/</a></li>
+      <li>TechCrunch — Spotify Wrapped 2025 首日 2 億用戶<br><a href="https://techcrunch.com/2025/12/04/spotify-says-wrapped-2025-is-its-biggest-yet-with-200m-users-in-its-first-day" target="_blank">https://techcrunch.com/2025/12/04/spotify-says-wrapped-2025-is-its-biggest-yet-with-200m-users-in-its-first-day</a></li>
+      <li>Music Business Worldwide — Wrapped 2025 互動與分享成長<br><a href="https://www.musicbusinessworldwide.com/spotify-wrapped-campaign-hit-200m-engaged-users-in-24-hours-a-19-yoy-increase" target="_blank">https://www.musicbusinessworldwide.com/spotify-wrapped-campaign-hit-200m-engaged-users-in-24-hours-a-19-yoy-increase</a></li>
+      <li>TVBS 健康 2.0 — 慢性失眠盛行率約 10.7%<br><a href="https://health.tvbs.com.tw/nutrition/356423" target="_blank">https://health.tvbs.com.tw/nutrition/356423</a></li>
+      <li>exchange4media — Meta 合作廣告年增 97%、年化 150 億美元<br><a href="https://www.exchange4media.com/digital-news/metas-creator-led-ads-hit-15-billion-run-rate-surging-97-yoy-cfo-susan-li-159359.html" target="_blank">https://www.exchange4media.com/digital-news/metas-creator-led-ads-hit-15-billion-run-rate-surging-97-yoy-cfo-susan-li-159359.html</a></li>
+      <li>Adweek — Meta 第三季財報（營收、曝光、廣告價格）<br><a href="https://www.adweek.com/media/meta-beats-q3-expectations-with-strong-earnings/" target="_blank">https://www.adweek.com/media/meta-beats-q3-expectations-with-strong-earnings/</a></li>
+      <li>9to5Mac — Instagram 測試 90 分鐘橫式長影片<br><a href="https://9to5mac.com/2026/10/26/instagram-takes-on-youtube-with-new-90-minute-horizontal-video-format/" target="_blank">https://9to5mac.com/2026/10/26/instagram-takes-on-youtube-with-new-90-minute-horizontal-video-format/</a></li>
+      <li>Engadget — Instagram 被標記貼文可加到主頁<br><a href="https://engadget.com/2254580/instagram-lets-you-add-tagged-photos-to-profile-grid/" target="_blank">https://engadget.com/2254580/instagram-lets-you-add-tagged-photos-to-profile-grid/</a></li>
+      <li>Social Media Today — Meta 年末合作廣告新功能<br><a href="https://www.socialmediatoday.com/news/meta-adds-ai-powered-ad-options-partnership-ads-holidays/758351/" target="_blank">https://www.socialmediatoday.com/news/meta-adds-ai-powered-ad-options-partnership-ads-holidays/758351/</a></li>
+      <li>Engadget — Threads 推出 Podcast 工具<br><a href="https://engadget.com/2259605/threads-leans-even-further-into-podcasts-with-transcripts-analytics-and-more" target="_blank">https://engadget.com/2259605/threads-leans-even-further-into-podcasts-with-transcripts-analytics-and-more</a></li>
+      <li>食藥署 — 臺北市衛生局 115 年上半年違規廣告統計（2026/9/21）<br><a href="https://www.fda.gov.tw/Tc/csmnewsContent.aspx?id=t634667&amp;mid=267" target="_blank">https://www.fda.gov.tw/Tc/csmnewsContent.aspx?id=t634667&amp;mid=267</a></li>
+      <li>食藥署 — 違規食品廣告「活化勝」與名人代言加權處罰<br><a href="https://www.fda.gov.tw/tc/newsContent.aspx?cid=4&amp;id=t634723" target="_blank">https://www.fda.gov.tw/tc/newsContent.aspx?cid=4&amp;id=t634723</a></li>
+      <li>Meta Transparency Center — Health and Wellness 廣告政策<br><a href="https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness" target="_blank">https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness</a></li>
+      <li>工商時報 — 好食課《2026 國人保健食品消費大調查》<br><a href="https://www.ctee.com.tw/news/20261008701141-431205" target="_blank">https://www.ctee.com.tw/news/20261008701141-431205</a></li>
+    </ol>
+    <div class="citations-note">
+      本週報由 Cofit 網紅中心團隊彙整公開資料，僅供內部參考。引用來源若有內容爭議或最新更新，請以原始連結為準。私人數據（如具體網紅實際業配成效、Cofit 內部轉換率）未納入本報告。<strong>未查證項目：</strong>雷達 5 位的粉絲數全部待查證，5 位的 IG 帳號代號都未直接確認；整理師 Blair 的全名、帳號未查到；《你的心理師上線中》排名為第三方平台資料、是否仍在更新未確認；30 節約男子的資料來自 2024 年報導，目前是否活躍未確認；陳錫中醫師是否有自家付費睡眠工具未確認；Spotify Wrapped 2026 上線日為第三方預測，2025 版數字為 Spotify 自報；Meta 合作廣告 97%、150 億美元為財報電話會議說法、「年化」為推估；Creator Marketing Hub 的 AI 搜尋台灣是否可用未確認；IG Features 長影片台灣上線時間未公布；慢性失眠盛行率 10.7% 為媒體引述學會統計，原始報告未直接查閱；臺北市違規廣告統計與好食課調查為媒體與機關公告整理，本期無法直接開啟食藥署網頁核對原文。聯名區的「推薦提案」為策略發想，品牌皆未接洽。法規說明為公開資訊整理，非法律意見。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="tagline">Change behavior, live better.</div>
+  COFIT · KOL Center · Weekly Pulse · Issue #016 · 2026
+</footer>
+
+
+</div>
+</body>
+
+</html>
